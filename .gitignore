@@ -1,0 +1,6 @@
+# file sementara Excel
+~$*
+
+# script bantu verifikasi lokal
+_*.py
+__pycache__/
