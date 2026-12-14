@@ -4,6 +4,12 @@ Analisis profitabilitas bisnis FMCG memakai **Excel native** (Pivot Table + Char
 
 **Pertanyaan bisnis:** *Region mana yang layak di-expand berdasarkan profitabilitasnya, dan jenis promo apa yang paling efektif meningkatkan profit di region tersebut?*
 
+## Dashboard
+
+![Dashboard profitabilitas FMCG 2023–2025](dashboard.png)
+
+Satu halaman A4 landscape, semua angka formula ke sheet `Data`/`Analisis` (bukan angka tempel). Buka `Porto_FMCG_Analisis.xlsx` → sheet **Dashboard**.
+
 ## Dataset
 
 | Item | Keterangan |
@@ -87,6 +93,7 @@ python build_laporan.py && python render_laporan.py
 | :--- | :--- |
 | `Porto_FMCG_Analisis.xlsx` | Workbook: sheet **Data** (18.240 baris), **Analisis** (ringkasan + 5 pivot), **Dashboard** |
 | `Laporan_FMCG_2023-2025.pdf` | Laporan deck 8 halaman (16:9) |
+| `dashboard.png` | Tangkapan sheet **Dashboard** untuk tampilan di README |
 | `laporan_fmcg.html` | Sumber tampilan laporan (skrip pembuat tidak disertakan di repo) |
 | `catatan_proyek.md` | Catatan kerja: tujuan, pemahaman data, cleaning log, hasil pivot |
 | `workflow_data_analyst.md` | Diagram & penjelasan alur kerja 9 tahap |
