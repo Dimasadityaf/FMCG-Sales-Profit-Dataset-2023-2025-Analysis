@@ -4,7 +4,8 @@
 # backup otomatis build_dashboard.py
 *_backup_*.xlsx
 
-# script bantu verifikasi lokal
+# script lokal (tidak dipublikasikan)
+*.py
 _*.py
 _*.xlsx
 _*.pdf

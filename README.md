@@ -47,7 +47,7 @@ Kolom kunci: `Region`, `Country`, `Promotion_Type`, `Product_Category`, `Year`, 
 | 7 | Roadmap 12 bulan, KPI, risiko |
 | 8 | Metode, keterbatasan, file |
 
-Angka di laporan dihitung ulang dari CSV oleh `build_laporan.py` (tulis `laporan_fmcg.html`), lalu dicetak `render_laporan.py` (Chromium/Playwright).
+Angka di laporan dihitung ulang dari CSV oleh `build_laporan.py` (tulis `laporan_fmcg.html`), lalu dicetak `render_laporan.py` (Chromium/Playwright). Kedua skrip ini hanya ada di mesin lokal, tidak disertakan di repo.
 
 ```bash
 python build_laporan.py && python render_laporan.py
@@ -86,9 +86,8 @@ python build_laporan.py && python render_laporan.py
 | File | Isi |
 | :--- | :--- |
 | `Porto_FMCG_Analisis.xlsx` | Workbook: sheet **Data** (18.240 baris), **Analisis** (ringkasan + 5 pivot), **Dashboard** |
-| `build_dashboard.py` | Membangun ulang sheet **Dashboard** (chart + tabel) dari data di workbook; backup otomatis sebelum menulis |
 | `Laporan_FMCG_2023-2025.pdf` | Laporan deck 8 halaman (16:9) |
-| `laporan_fmcg.html` + `build_laporan.py` + `render_laporan.py` | Sumber laporan: hitung dari CSV → HTML → PDF |
+| `laporan_fmcg.html` | Sumber tampilan laporan (skrip pembuat tidak disertakan di repo) |
 | `catatan_proyek.md` | Catatan kerja: tujuan, pemahaman data, cleaning log, hasil pivot |
 | `workflow_data_analyst.md` | Diagram & penjelasan alur kerja 9 tahap |
 | `fmcg_sales_marketing_profitability_2023_2025.csv` | Dataset mentah |
