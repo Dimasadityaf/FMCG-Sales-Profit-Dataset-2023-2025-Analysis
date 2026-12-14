@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<title>Laporan FMCG Sales & Profit 2023–2025</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#8C1D2E; --red2:#A61F32; --redsoft:#FBEFF1; --line:#DCDDE1;
+  --blue:#1F4E79; --ink:#1B1D21; --gray:#6B7078; --bg:#FFFFFF;
+}
+@page{size:1280px 720px;margin:0}
+html,body{background:#fff}
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:1280px;height:720px;padding:28px 44px 58px;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.kicker span{color:#9AA0A8;font-weight:600}
+h1{font-size:27px;line-height:1.16;font-weight:800;letter-spacing:-.4px;margin-top:7px;max-width:1140px}
+.sub{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.4;max-width:1130px}
+.hr{height:2px;background:var(--red);margin:12px 0 0}
+.nav{position:absolute;left:44px;right:44px;bottom:10px;height:36px;display:flex;align-items:center;gap:0;border-top:1px solid #EDEEF0;font-size:11px;color:#B4B8BE}
+.nav .s{width:20%;text-align:center;letter-spacing:.02em}
+.nav .s.on{color:var(--red);font-weight:700;border-bottom:3px solid var(--red);height:36px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.nav .pg{position:absolute;right:0;font-weight:700;color:var(--red);font-size:11px}
+.body{position:absolute;left:44px;right:44px;top:148px;bottom:58px;display:flex;flex-direction:column}
+.card{background:#F5F5F6;border-radius:2px;padding:12px 14px;display:flex;flex-direction:column}
+.rh{background:var(--red);color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center}
+.rh .tag{font-weight:600;opacity:.8;font-size:10px}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{background:var(--red);color:#fff;font-weight:600;padding:6px 9px;text-align:left;font-size:10.5px}
+th.r,td.r{text-align:right}
+td{padding:7px 9px;border-bottom:1px solid var(--line);background:#fff}
+tr:last-child td{border-bottom:none}
+tr.tot td{background:var(--redsoft);font-weight:700;color:var(--red)}
+.bar{height:9px;background:#E4E5E8;position:relative;border-radius:1px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--red);display:block}
+.bar.blue i{background:var(--blue)}
+.bar.thin{height:7px}
+.kpis{display:flex;gap:10px}
+.kpi{flex:1;background:#F5F5F6;border-top:3px solid var(--red);padding:9px 11px}
+.kpi .l{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);font-weight:700}
+.kpi .v{font-size:23px;font-weight:800;color:var(--red);line-height:1.15;margin-top:3px}
+.kpi .d{font-size:10px;color:var(--gray);margin-top:2px}
+.kpi.blue{border-top-color:var(--blue)} .kpi.blue .v{color:var(--blue)}
+.kpi.dark{background:var(--red);border-top-color:var(--red)} .kpi.dark .l{color:#F3C9CF} .kpi.dark .v{color:#fff} .kpi.dark .d{color:#F3C9CF}
+.badge{display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px;letter-spacing:.03em}
+.b-go{background:#E8F1E9;color:#2C6B37}
+.b-wait{background:#FBEFD9;color:#8A5A0B}
+.b-hold{background:#FBE3E6;color:#8C1D2E}
+.take{display:flex;background:#F5F5F6;border-left:4px solid var(--red);align-items:stretch;font-size:11.5px}
+.body>.take{margin-top:auto}
+.take .lab{background:var(--red);color:#fff;font-weight:700;padding:8px 12px;font-size:11px;display:flex;align-items:center;white-space:nowrap}
+.take .txt{padding:8px 12px;line-height:1.45;color:#2A2D33}
+.note{font-size:9px;color:#9096A0;line-height:1.4}
+.chev{display:flex;gap:6px}
+.chev .c{flex:1;position:relative;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%);background:var(--red);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;height:44px;letter-spacing:.04em}
+.chev .c.alt{background:var(--blue)}
+ul{list-style:none}
+li{padding-left:12px;position:relative;line-height:1.5}
+li:before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--red)}
+.num{width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.num.blue{background:var(--blue)}
+.cols{display:flex;gap:12px}
+.small{font-size:10.5px;line-height:1.5;color:#33373E}
+.tiny{font-size:9.5px;line-height:1.45;color:var(--gray)}
+.lead{font-size:12px;line-height:1.55;color:#2A2D33}
+b.r{color:var(--red)} b.b{color:var(--blue)}
+</style></head><body>
+<section class="page">
+<div class="kicker">PORTOFOLIO DATA ANALYST &nbsp;|&nbsp; <span>FMCG SALES &amp; PROFIT 2023–2025</span></div>
+<h1>Profit naik 12,3%, tapi 63% order bergantung promo yang<br>memotong margin — ke mana ekspansi sebaiknya diarahkan?</h1>
+<div class="hr"></div>
+<div class="body" style="top:126px">
+<div class="chev" style="margin-top:12px;flex:none">
+  <div class="c">SITUASI</div><div class="c">MASALAH</div><div class="c">PERTANYAAN</div><div class="c">SOLUSI</div><div class="c alt">DAMPAK</div>
+</div>
+<div class="cols" style="margin-top:10px;align-items:stretch">
+  <div class="card" style="flex:1.05;background:#fff;border:1px solid var(--line);padding:12px">
+    <div class="small">Bisnis FMCG <b>18.240 order</b> di 5 region, 2023–2025. Profit <b>$3.308.965</b> dari revenue $14.449.920
+    (margin 22,9%). Order datang dari B2B (9.163 order, rata-rata $1.191) dan
+    B2C (9.077 order, $390). Data <b>sintetis</b> — dipakai sebagai studi kasus.</div>
+    <table style="margin-top:10px;font-size:10px">
+      <tr><th>Tahun</th><th class="r">Revenue</th><th class="r">Profit</th></tr>
+      <tr><td>2023</td><td class="r">$4.593.307</td><td class="r">$1.033.484</td></tr><tr><td>2024</td><td class="r">$4.840.334</td><td class="r">$1.114.354</td></tr><tr><td>2025</td><td class="r">$5.016.279</td><td class="r">$1.161.128</td></tr>
+    </table>
+    <div class="tiny" style="margin-top:auto;padding-top:8px">18.240 order · 27 kolom · 5 region · 5 kategori produk.</div>
+  </div>
+  <div class="card" style="flex:1.12;background:#fff;border:1px solid var(--line);padding:12px">
+    <div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">Tiga gesekan utama</div>
+    <ul class="tiny" style="color:#33373E">
+      <li>Profit terkonsentrasi: <b>Europe 34%</b>, sementara Asia &amp; South America <b>turun di 2025</b>.</li>
+      <li><b>11.499 order (63%) pakai promo</b>, dan semua jenis promo marginnya di bawah No Promo (22,7%).</li>
+      <li>Kanal <b>Online</b> menyerap 30% order tapi hanya 5,3% profit (margin 12,8%).</li>
+    </ul>
+    <div style="margin-top:9px;background:var(--redsoft);padding:7px 8px;font-size:9.5px;line-height:1.45;color:#5A2029">
+      <b>784 order rugi</b> (4,3%) dengan total -$19.697 — kecil, tapi menandakan ada order yang dijual di bawah biaya.
+    </div>
+    <div class="tiny" style="margin-top:auto;padding-top:6px">Oceania jadi satu-satunya region bermargin di bawah 20% (16,6%).</div>
+  </div>
+  <div class="card" style="flex:1.05;background:#fff;border:1px solid var(--line);padding:12px">
+    <div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">Pertanyaan bisnis</div>
+    <div class="small">Region mana yang layak di-<i>expand</i> berdasarkan profitabilitasnya, dan jenis promo apa yang paling efektif menaikkan profit di region tersebut?</div>
+    <div class="tiny" style="margin-top:8px;font-weight:700;color:#5F646C;letter-spacing:.05em">TURUNANNYA</div>
+    <ul class="tiny" style="color:#33373E;margin-top:3px">
+      <li>Bagaimana profit, margin, dan tren 2023–2025 tiap region?</li>
+      <li>Jenis promo mana yang paling menguntungkan?</li>
+      <li>Negara mana di region terpilih yang paling menjanjikan?</li>
+    </ul>
+    <div class="tiny" style="margin-top:auto;padding-top:8px">Pembeda utama = <b>tren pertumbuhan</b>, karena margin antar region hampir seragam.</div>
+  </div>
+  <div class="card" style="flex:1.05;background:#fff;border:1px solid var(--line);padding:12px">
+    <div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">Solusi</div>
+    <ul class="tiny" style="color:#33373E">
+      <li><b>Europe gelombang 1</b> (UK, Jerman, Prancis = 69% profit Europe).</li>
+      <li><b>North America gelombang 2</b> — growth tercepat (+19,5%).</li>
+      <li>Promo: <b>ganti Flash/Festival ke Loyalty Cashback</b>, bukan menambah diskon.</li>
+      <li>Perbaiki ekonomi <b>kanal Online</b> &amp; margin <b>Oceania</b>.</li>
+    </ul>
+    <div class="tiny" style="margin-top:8px;font-weight:700;color:#5F646C;letter-spacing:.05em">DIEKSEKUSI 12 BULAN</div>
+    <div style="display:flex;gap:4px;margin-top:auto;padding-top:5px">
+      <div style="flex:1;background:var(--redsoft);padding:5px 4px;text-align:center;font-size:8.5px;font-weight:700;color:var(--red)">0–3<br><span style="font-weight:400">bauran promo</span></div>
+      <div style="flex:1;background:var(--redsoft);padding:5px 4px;text-align:center;font-size:8.5px;font-weight:700;color:var(--red)">3–6<br><span style="font-weight:400">uji UK/DE</span></div>
+      <div style="flex:1;background:var(--redsoft);padding:5px 4px;text-align:center;font-size:8.5px;font-weight:700;color:var(--red)">6–12<br><span style="font-weight:400">ekspansi</span></div>
+    </div>
+  </div>
+  <div class="card" style="flex:1.05;background:var(--red);border:1px solid var(--red);padding:12px;color:#fff">
+    <div class="small" style="font-weight:700;margin-bottom:4px">Dampak (estimasi)</div>
+    <div style="font-size:19px;font-weight:800;line-height:1.15">+$205.961<span style="font-size:11px">/th</span></div>
+    <div class="tiny" style="color:#F6D6DB;margin-top:4px">= +17,7% dari profit 2025 ($1.161.128)</div>
+    <div style="margin-top:9px;border-top:1px solid #B45563;padding-top:7px">
+      <div class="tiny" style="color:#fff;display:flex;justify-content:space-between;margin-bottom:3px"><span>Realokasi promo</span><b>$52.508</b></div>
+      <div class="tiny" style="color:#fff;display:flex;justify-content:space-between;margin-bottom:3px"><span>Margin Online</span><b>$50.571</b></div>
+      <div class="tiny" style="color:#fff;display:flex;justify-content:space-between"><span>Gap Oceania</span><b>$102.881</b></div>
+    </div>
+    <div class="tiny" style="color:#F6D6DB;margin-top:auto;padding-top:8px">Tanpa order baru dan tanpa biaya tetap tambahan — hanya menggeser alokasi yang sudah ada.</div>
+  </div>
+</div>
+<div class="take"><div class="lab">TESIS</div><div class="txt">
+Pertumbuhan profit datang dari <b>region yang tepat</b> dan <b>promo yang tidak merusak margin</b> — bukan dari mengejar volume order.
+</div></div>
+<div class="cols" style="margin-top:10px;gap:0;border:1px solid var(--line)">
+  <div style="flex:1;padding:8px 10px;border-right:1px solid var(--line)"><div class="tiny" style="font-weight:700;color:var(--red)">1–2</div><div class="tiny" style="color:#33373E">Ringkasan eksekutif &amp; pertumbuhan 3 tahun</div></div>
+  <div style="flex:1;padding:8px 10px;border-right:1px solid var(--line)"><div class="tiny" style="font-weight:700;color:var(--red)">3</div><div class="tiny" style="color:#33373E">Papan skor ekspansi per region</div></div>
+  <div style="flex:1;padding:8px 10px;border-right:1px solid var(--line)"><div class="tiny" style="font-weight:700;color:var(--red)">4</div><div class="tiny" style="color:#33373E">Efektivitas jenis promo</div></div>
+  <div style="flex:1;padding:8px 10px;border-right:1px solid var(--line)"><div class="tiny" style="font-weight:700;color:var(--red)">5</div><div class="tiny" style="color:#33373E">Europe &amp; ekonomi kanal</div></div>
+  <div style="flex:1;padding:8px 10px;border-right:1px solid var(--line)"><div class="tiny" style="font-weight:700;color:var(--red)">6</div><div class="tiny" style="color:#33373E">Tiga tuas solusi + dampak</div></div>
+  <div style="flex:1;padding:8px 10px;border-right:1px solid var(--line)"><div class="tiny" style="font-weight:700;color:var(--red)">7</div><div class="tiny" style="color:#33373E">Roadmap, KPI, risiko</div></div>
+  <div style="flex:1;padding:8px 10px"><div class="tiny" style="font-weight:700;color:var(--red)">8</div><div class="tiny" style="color:#33373E">Metode &amp; keterbatasan</div></div>
+</div>
+<p class="note" style="margin-top:8px">Sumber: fmcg_sales_marketing_profitability_2023_2025.csv (18.240 baris, 27 kolom, 2023-01-01 s/d 2025-12-31). Data sintetis; seluruh angka dihitung ulang dari file mentah.</p>
+</div>
+<div class="nav"><div class="s on">Introduction</div><div class="s">Analysis</div><div class="s">Solution</div><div class="s">Implementation</div><div class="s">Appendix</div><span class="pg">1</span></div>
+</section>
+<section class="page">
+<div class="kicker">INTRODUCTION &nbsp;|&nbsp; <span>RINGKASAN EKSEKUTIF</span></div>
+<h1>Tiga tahun berturut-turut profit naik, dengan jumlah order yang hampir datar</h1>
+<div class="sub">Pertumbuhan 2023→2025 (+12,4%) datang dari nilai per order dan bauran region, bukan dari menambah transaksi.</div>
+<div class="body">
+  <div class="kpis">
+    <div class="kpi"><div class="l">Total revenue</div><div class="v">$14.449.920</div><div class="d">2023–2025</div></div>
+    <div class="kpi"><div class="l">Total profit</div><div class="v">$3.308.965</div><div class="d">margin 22,9%</div></div>
+    <div class="kpi"><div class="l">Pertumbuhan profit</div><div class="v">+12,4%</div><div class="d">2023 → 2025</div></div>
+    <div class="kpi"><div class="l">Order</div><div class="v">18.240</div><div class="d">±6.080/tahun</div></div>
+    <div class="kpi blue"><div class="l">Rata-rata per order</div><div class="v">$792</div><div class="d">revenue/order</div></div>
+  </div>
+
+  <div class="cols" style="margin-top:12px">
+    <div style="flex:1.28">
+      <div class="rh">A. PROFIT PER TAHUN <span class="tag">USD juta</span></div>
+      <div class="card" style="height:248px;padding:14px 16px 8px">
+        <div style="display:flex;align-items:flex-end;gap:26px;height:168px;margin-left:10px">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:4px">1,03</div><div style="width:100%;background:var(--red);height:134px"></div><div style="font-size:10.5px;color:var(--gray);margin-top:5px">2023</div></div><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:4px">1,11</div><div style="width:100%;background:var(--red);height:144px"></div><div style="font-size:10.5px;color:var(--gray);margin-top:5px">2024</div></div><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:4px">1,16</div><div style="width:100%;background:var(--red);height:150px"></div><div style="font-size:10.5px;color:var(--gray);margin-top:5px">2025</div></div>
+        </div>
+        <div class="tiny" style="margin-top:auto;padding-top:8px">Naik 7,8% di 2024 lalu 4,2% di 2025 — tumbuh, tapi melambat. Jumlah order 2023–2025 hanya bergerak dari 6.069 ke 6.098.</div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="rh">B. TIGA TEMUAN KUNCI</div>
+      <div class="card" style="height:248px;padding:14px 16px">
+        <div style="display:flex;gap:9px;margin-bottom:12px"><div class="num">1</div><div class="small"><b class="r">Margin hampir seragam</b> antar region (19,9–20,4%), kecuali Oceania 16,6%. Jadi seleksi region ditentukan <b>ukuran profit + tren</b>, bukan margin.</div></div>
+        <div style="display:flex;gap:9px;margin-bottom:12px"><div class="num">2</div><div class="small"><b class="r">Promo = diskon margin.</b> No Promo margin 22,7%; Loyalty Cashback 22,3% (terdekat); Flash Discount 16,2% dan Festival 15,7% paling mahal.</div></div>
+        <div style="display:flex;gap:9px"><div class="num">3</div><div class="small"><b class="r">Online tidak menghasilkan.</b> 5.544 order, profit $176.026 — 7× lebih kecil per order dibanding Wholesale.</div></div>
+        <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:14px">
+          <div style="flex:1"><div class="tiny" style="color:#8A8F97;letter-spacing:.05em">GROWTH NA</div><div style="font-size:13px;font-weight:800;color:var(--blue)">+19,5%</div><div class="tiny">tercepat, basis kecil</div></div>
+          <div style="flex:1"><div class="tiny" style="color:#8A8F97;letter-spacing:.05em">ASIA 2025</div><div style="font-size:13px;font-weight:800;color:var(--red)">-5,989</div><div class="tiny">profit turun (USD)</div></div>
+          <div style="flex:1"><div class="tiny" style="color:#8A8F97;letter-spacing:.05em">ORDER RUGI</div><div style="font-size:13px;font-weight:800;color:var(--red)">784</div><div class="tiny">4,3% dari order</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="take"><div class="lab">KEY TAKEAWAY</div><div class="txt">
+    Pertumbuhan sudah ada dan tidak perlu dibeli dengan diskon. Prioritasnya <b>memilih region ekspansi</b> dan <b>merapikan bauran promo</b> — dua hal yang bisa dieksekusi tanpa tambah modal besar.
+  </div></div>
+  <p class="note" style="margin-top:8px">Margin = rata-rata Profit_Margin_Pct per order (metode yang sama dengan pivot di workbook). Margin agregat (total profit ÷ total revenue) = 22,9%. Tahun berjalan: revenue $5.016.279 · profit $1.161.128.</p>
+</div>
+<div class="nav"><div class="s on">Introduction</div><div class="s">Analysis</div><div class="s">Solution</div><div class="s">Implementation</div><div class="s">Appendix</div><span class="pg">2</span></div>
+</section>
+<section class="page">
+<div class="kicker">ANALISIS &nbsp;|&nbsp; <span>PROFITABILITAS REGION</span></div>
+<h1>Europe menyumbang 34% profit dan tumbuh konsisten — Asia dan<br>South America sudah berbalik turun di 2025</h1>
+<div class="sub">Kriteria "layak ekspansi": profit absolut besar, margin sehat, dan tren 2023→2025 naik. Ketiganya harus terpenuhi.</div>
+<div class="body">
+  <div class="cols">
+    <div style="flex:1.05">
+      <div class="rh">A. PAPAN SKOR EKSPANSI <span class="tag">2023–2025</span></div>
+      <table>
+        <tr><th>Region</th><th class="r">Profit</th><th></th><th class="r">Margin</th><th class="r">Porsi</th><th class="r">Tren</th><th class="r">Order</th><th class="r">Status</th></tr>
+        <tr>
+      <td style="font-weight:600">Europe</td>
+      <td class="r">$1.135.420</td>
+      <td style="width:132px"><div class="bar"><i style="width:100%"></i></div></td>
+      <td class="r">20,3%</td>
+      <td class="r">34,3%</td>
+      <td class="r" style="color:#2C6B37;font-weight:700">+13,5% ↑</td>
+      <td class="r">5.532</td>
+      <td class="r"><span class="badge b-go">Ekspansi</span></td></tr><tr>
+      <td style="font-weight:600">North America</td>
+      <td class="r">$780.169</td>
+      <td style="width:132px"><div class="bar"><i style="width:69%"></i></div></td>
+      <td class="r">20,4%</td>
+      <td class="r">23,6%</td>
+      <td class="r" style="color:#2C6B37;font-weight:700">+19,5% ↑</td>
+      <td class="r">4.150</td>
+      <td class="r"><span class="badge b-go">Ekspansi</span></td></tr><tr>
+      <td style="font-weight:600">Asia</td>
+      <td class="r">$670.320</td>
+      <td style="width:132px"><div class="bar"><i style="width:59%"></i></div></td>
+      <td class="r">20,0%</td>
+      <td class="r">20,3%</td>
+      <td class="r" style="color:#2C6B37;font-weight:700">+5,1% ↓</td>
+      <td class="r">4.420</td>
+      <td class="r"><span class="badge b-wait">Pantau</span></td></tr><tr>
+      <td style="font-weight:600">South America</td>
+      <td class="r">$404.227</td>
+      <td style="width:132px"><div class="bar"><i style="width:36%"></i></div></td>
+      <td class="r">20,4%</td>
+      <td class="r">12,2%</td>
+      <td class="r" style="color:#2C6B37;font-weight:700">+8,2% ↓</td>
+      <td class="r">2.303</td>
+      <td class="r"><span class="badge b-wait">Pantau</span></td></tr><tr>
+      <td style="font-weight:600">Oceania</td>
+      <td class="r">$318.829</td>
+      <td style="width:132px"><div class="bar"><i style="width:28%"></i></div></td>
+      <td class="r">16,6%</td>
+      <td class="r">9,6%</td>
+      <td class="r" style="color:#2C6B37;font-weight:700">+11,7% ↑</td>
+      <td class="r">1.835</td>
+      <td class="r"><span class="badge b-hold">Tahan</span></td></tr><tr class="tot"><td>Total</td><td class="r">$3.308.965</td><td></td><td class="r">19,9%</td>
+  <td class="r">100%</td><td class="r" style="color:#2C6B37">+12,4% ↑</td><td class="r">18.240</td><td></td></tr>
+      </table>
+      <div class="tiny" style="margin-top:6px">Sumber: pivot profit per region &amp; per tahun. Tren = perubahan profit 2023 → 2025.</div>
+      <table style="margin-top:12px">
+        <tr><th>Profit per tahun</th><th class="r">2023</th><th class="r">2024</th><th class="r">2025</th><th class="r">Δ 23→25</th></tr>
+        <tr><td>Europe</td><td class="r">$349.635</td><td class="r">$388.896</td><td class="r">$396.889</td><td class="r" style="font-weight:700;color:#2C6B37">+13,5%</td></tr><tr><td>North America</td><td class="r">$241.497</td><td class="r">$249.986</td><td class="r">$288.686</td><td class="r" style="font-weight:700;color:#2C6B37">+19,5%</td></tr><tr><td>Asia</td><td class="r">$214.161</td><td class="r">$231.074</td><td class="r">$225.085</td><td class="r" style="font-weight:700;color:#8C1D2E">+5,1%</td></tr><tr><td>South America</td><td class="r">$127.292</td><td class="r">$139.149</td><td class="r">$137.786</td><td class="r" style="font-weight:700;color:#8C1D2E">+8,2%</td></tr><tr><td>Oceania</td><td class="r">$100.898</td><td class="r">$105.248</td><td class="r">$112.682</td><td class="r" style="font-weight:700;color:#2C6B37">+11,7%</td></tr></table>
+    </div>
+    <div style="flex:.72">
+      <div class="rh">B. TREN PROFIT PER REGION <span class="tag">USD ribu</span></div>
+      <div class="card" style="padding:10px 12px">
+        <svg width="100%" height="190" viewBox="0 0 330 190" style="display:block">
+          <line x1="34" y1="8" x2="34" y2="163" stroke="#D9DADE"/>
+          <line x1="34" y1="163" x2="322" y2="163" stroke="#D9DADE"/>
+          <line x1="34" y1="124" x2="322" y2="124" stroke="#EFEFF2"/><line x1="34" y1="86" x2="322" y2="86" stroke="#EFEFF2"/><line x1="34" y1="47" x2="322" y2="47" stroke="#EFEFF2"/>
+          <text x="4" y="12" font-size="7" fill="#8A8F97">400</text>
+          <text x="4" y="128" font-size="7" fill="#8A8F97">100</text>
+          <text x="14" y="166" font-size="7" fill="#8A8F97">0</text>
+          <polyline points="56,41.0,152,27.3,248,24.6" fill="none" stroke="#8C1D2E" stroke-width="2"/><polyline points="56,78.8,152,75.8,248,62.3" fill="none" stroke="#1F4E79" stroke-width="2"/><polyline points="56,88.3,152,82.4,248,84.5" fill="none" stroke="#B58B00" stroke-width="2"/><polyline points="56,118.6,152,114.5,248,114.9" fill="none" stroke="#5C8A5C" stroke-width="2"/><polyline points="56,127.8,152,126.3,248,123.7" fill="none" stroke="#8A8F97" stroke-width="2"/>
+          <circle cx="56" cy="41.0" r="2.4" fill="#8C1D2E"/><circle cx="152" cy="27.3" r="2.4" fill="#8C1D2E"/><circle cx="248" cy="24.6" r="2.4" fill="#8C1D2E"/><circle cx="56" cy="78.8" r="2.4" fill="#1F4E79"/><circle cx="152" cy="75.8" r="2.4" fill="#1F4E79"/><circle cx="248" cy="62.3" r="2.4" fill="#1F4E79"/><circle cx="56" cy="88.3" r="2.4" fill="#B58B00"/><circle cx="152" cy="82.4" r="2.4" fill="#B58B00"/><circle cx="248" cy="84.5" r="2.4" fill="#B58B00"/><circle cx="56" cy="118.6" r="2.4" fill="#5C8A5C"/><circle cx="152" cy="114.5" r="2.4" fill="#5C8A5C"/><circle cx="248" cy="114.9" r="2.4" fill="#5C8A5C"/><circle cx="56" cy="127.8" r="2.4" fill="#8A8F97"/><circle cx="152" cy="126.3" r="2.4" fill="#8A8F97"/><circle cx="248" cy="123.7" r="2.4" fill="#8A8F97"/>
+          <text x="56" y="180" font-size="7.5" fill="#6B7078">2023</text><text x="152" y="180" font-size="7.5" fill="#6B7078">2024</text><text x="248" y="180" font-size="7.5" fill="#6B7078">2025</text>
+        </svg>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:8.5px;color:#5F646C;margin-top:2px">
+          <span><i style="display:inline-block;width:8px;height:2px;background:#8C1D2E;vertical-align:middle"></i> Europe</span>
+          <span><i style="display:inline-block;width:8px;height:2px;background:#1F4E79;vertical-align:middle"></i> North America</span>
+          <span><i style="display:inline-block;width:8px;height:2px;background:#B58B00;vertical-align:middle"></i> Asia</span>
+          <span><i style="display:inline-block;width:8px;height:2px;background:#5C8A5C;vertical-align:middle"></i> South America</span>
+          <span><i style="display:inline-block;width:8px;height:2px;background:#8A8F97;vertical-align:middle"></i> Oceania</span>
+        </div>
+      </div>
+      <div class="rh" style="margin-top:10px">C. KENAPA BUKAN YANG LAIN</div>
+      <div class="card" style="padding:9px 12px">
+        <ul class="tiny" style="color:#33373E">
+          <li><b>North America</b> tumbuh paling cepat (+19,5%), tapi basis profit 31% lebih kecil dari Europe → gelombang kedua.</li>
+          <li><b>Asia</b> hanya +5,1% dan profit 2025 turun; <b>South America</b> juga turun (-1,363 USD).</li>
+          <li><b>Oceania</b> margin 16,6% — terendah; ekspansi di sini menambah revenue bermargin tipis.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="take"><div class="lab">KEY TAKEAWAY</div><div class="txt">
+    Prioritaskan <b>Europe</b>: profit terbesar ($1.135.420), margin sehat 20,3%, dan naik +13,5% tanpa turun setahun pun. <b>North America</b> disiapkan sebagai gelombang kedua.
+  </div></div>
+</div>
+<div class="nav"><div class="s">Introduction</div><div class="s on">Analysis</div><div class="s">Solution</div><div class="s">Implementation</div><div class="s">Appendix</div><span class="pg">3</span></div>
+</section>
+<section class="page">
+<div class="kicker">ANALISIS &nbsp;|&nbsp; <span>EFEKTIVITAS PROMO</span></div>
+<h1>Semua promo menurunkan margin. Yang paling ringan Loyalty Cashback,<br>yang paling mahal Flash Discount dan Festival Campaign</h1>
+<div class="sub">Profit absolut tinggi belum tentu efisien: No Promo punya profit terbesar karena order-nya paling banyak (6.741).</div>
+<div class="body">
+  <div class="cols">
+    <div style="flex:1.2">
+      <div class="rh">A. PROFIT, MARGIN, DAN BIAYA DISKON PER JENIS PROMO <span class="tag">USD</span></div>
+      <table>
+        <tr><th>Jenis promo</th><th class="r">Profit</th><th class="r">Margin</th><th></th><th class="r">Diskon</th><th class="r">Profit/order</th><th class="r">Order</th></tr>
+        <tr>
+      <td style="font-weight:600">No Promo</td>
+      <td class="r">$1.432.412</td>
+      <td class="r">22,7%</td>
+      <td style="width:120px"><div class="bar "><i style="width:100%"></i></div></td>
+      <td class="r">8,9%</td>
+      <td class="r">$212</td>
+      <td class="r">6.741</td></tr><tr>
+      <td style="font-weight:600">Bundle Offer</td>
+      <td class="r">$487.231</td>
+      <td class="r">19,1%</td>
+      <td style="width:120px"><div class="bar "><i style="width:34%"></i></div></td>
+      <td class="r">14,8%</td>
+      <td class="r">$175</td>
+      <td class="r">2.784</td></tr><tr>
+      <td style="font-weight:600">Seasonal Campaign</td>
+      <td class="r">$477.539</td>
+      <td class="r">18,7%</td>
+      <td style="width:120px"><div class="bar "><i style="width:33%"></i></div></td>
+      <td class="r">13,8%</td>
+      <td class="r">$165</td>
+      <td class="r">2.895</td></tr><tr>
+      <td style="font-weight:600">Flash Discount <span class="badge b-hold">mahal</span></td>
+      <td class="r">$306.546</td>
+      <td class="r">16,2%</td>
+      <td style="width:120px"><div class="bar "><i style="width:21%"></i></div></td>
+      <td class="r">17,7%</td>
+      <td class="r">$143</td>
+      <td class="r">2.140</td></tr><tr>
+      <td style="font-weight:600">Loyalty Cashback</td>
+      <td class="r">$281.315</td>
+      <td class="r">22,3%</td>
+      <td style="width:120px"><div class="bar blue"><i style="width:20%"></i></div></td>
+      <td class="r">12,2%</td>
+      <td class="r">$201</td>
+      <td class="r">1.398</td></tr><tr>
+      <td style="font-weight:600">Festival Campaign <span class="badge b-hold">mahal</span></td>
+      <td class="r">$218.696</td>
+      <td class="r">15,7%</td>
+      <td style="width:120px"><div class="bar "><i style="width:15%"></i></div></td>
+      <td class="r">16,5%</td>
+      <td class="r">$143</td>
+      <td class="r">1.531</td></tr><tr>
+      <td style="font-weight:600">Introductory Offer <span class="badge b-hold">mahal</span></td>
+      <td class="r">$105.226</td>
+      <td class="r">16,0%</td>
+      <td style="width:120px"><div class="bar "><i style="width:7%"></i></div></td>
+      <td class="r">19,5%</td>
+      <td class="r">$140</td>
+      <td class="r">751</td></tr>
+      </table>
+      <div class="tiny" style="margin-top:6px">Margin = rata-rata Profit_Margin_Pct per order. Diskon = rata-rata Discount_Pct. Profit/order memisahkan efek "banyak order" dari efisiensi.</div>
+    </div>
+    <div style="flex:.62">
+      <div class="rh">B. TANGGA MARGIN <span class="tag">turun per jenis promo</span></div>
+      <div class="card" style="padding:10px 12px 6px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      <div class="tiny" style="width:96px;text-align:right;color:#4A4E55">No Promo</div>
+      <div style="flex:1;background:#EDEDF0;height:13px;position:relative"><div style="width:100%;height:100%;background:#8C1D2E"></div></div>
+      <div class="tiny" style="width:34px;font-weight:700;color:#33373E">22,7%</div></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      <div class="tiny" style="width:96px;text-align:right;color:#4A4E55">Bundle Offer</div>
+      <div style="flex:1;background:#EDEDF0;height:13px;position:relative"><div style="width:59%;height:100%;background:#C48A93"></div></div>
+      <div class="tiny" style="width:34px;font-weight:700;color:#33373E">19,1%</div></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      <div class="tiny" style="width:96px;text-align:right;color:#4A4E55">Seasonal Campaign</div>
+      <div style="flex:1;background:#EDEDF0;height:13px;position:relative"><div style="width:54%;height:100%;background:#C48A93"></div></div>
+      <div class="tiny" style="width:34px;font-weight:700;color:#33373E">18,7%</div></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      <div class="tiny" style="width:96px;text-align:right;color:#4A4E55">Flash Discount</div>
+      <div style="flex:1;background:#EDEDF0;height:13px;position:relative"><div style="width:25%;height:100%;background:#C48A93"></div></div>
+      <div class="tiny" style="width:34px;font-weight:700;color:#33373E">16,2%</div></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      <div class="tiny" style="width:96px;text-align:right;color:#4A4E55">Loyalty Cashback</div>
+      <div style="flex:1;background:#EDEDF0;height:13px;position:relative"><div style="width:95%;height:100%;background:#1F4E79"></div></div>
+      <div class="tiny" style="width:34px;font-weight:700;color:#33373E">22,3%</div></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      <div class="tiny" style="width:96px;text-align:right;color:#4A4E55">Festival Campaign</div>
+      <div style="flex:1;background:#EDEDF0;height:13px;position:relative"><div style="width:19%;height:100%;background:#C48A93"></div></div>
+      <div class="tiny" style="width:34px;font-weight:700;color:#33373E">15,7%</div></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      <div class="tiny" style="width:96px;text-align:right;color:#4A4E55">Introductory Offer</div>
+      <div style="flex:1;background:#EDEDF0;height:13px;position:relative"><div style="width:23%;height:100%;background:#C48A93"></div></div>
+      <div class="tiny" style="width:34px;font-weight:700;color:#33373E">16,0%</div></div>
+        <div class="tiny" style="margin-top:5px">Batang penuh = No Promo 22,7%. Loyalty Cashback hanya kehilangan 0,5 poin.</div>
+      </div>
+      <div class="rh" style="margin-top:10px">C. PROMO DALAM ANGKA</div>
+      <div class="card" style="padding:9px 12px">
+        <div class="small"><b class="r">11.499 dari 18.240 order (63%)</b> memakai promo, tapi hanya menghasilkan <b class="r">$1.876.554</b> (57%) profit.</div>
+        <div class="tiny" style="margin-top:6px">Full-price order (No Promo) memberi profit/order $212 vs promo terbaik $175.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:12px">
+    <div class="card" style="flex:1;padding:10px 12px;border-left:4px solid var(--red)">
+      <div class="tiny" style="font-weight:700;color:var(--red);letter-spacing:.06em">TEMUAN 1</div>
+      <div class="small">Bukan jenis promo yang menaikkan profit, tapi <b>porsi order berdiskon</b>. Semua promo menggantung profit di bawah patokan No Promo.</div>
+      <div class="tiny" style="margin-top:5px">Implikasi: target yang diukur adalah <b>margin total</b>, bukan jumlah order promo.</div>
+    </div>
+    <div class="card" style="flex:1;padding:10px 12px;border-left:4px solid var(--blue)">
+      <div class="tiny" style="font-weight:700;color:var(--blue);letter-spacing:.06em">TEMUAN 2</div>
+      <div class="small">Loyalty Cashback = promo terbaik: profit/order $201, hanya 0,5 poin di bawah No Promo, dan diskonnya paling kecil (12,2%).</div>
+      <div class="tiny" style="margin-top:5px">Implikasi: retensi (cashback) lebih murah daripada akuisisi (Introductory Offer $140/order).</div>
+    </div>
+    <div class="card" style="flex:1;padding:10px 12px;border-left:4px solid #8A5A0B">
+      <div class="tiny" style="font-weight:700;color:#8A5A0B;letter-spacing:.06em">CATATAN</div>
+      <div class="small">Data tidak punya kelompok pembanding, jadi ini <b>asosiasi</b>: order promo cenderung bermargin lebih rendah — bukan bukti promo menyebabkan kerugian.</div>
+      <div class="tiny" style="margin-top:5px">Uji A/B per negara tetap perlu sebelum rollout penuh.</div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:8px">Prof. per order = profit ÷ jumlah order; angka ini menetralkan efek volume. Contoh: Bundle Offer profit $487.231 dari 2.784 order; Introductory Offer $105.226 dari 751 order.</p>
+</div>
+<div class="nav"><div class="s">Introduction</div><div class="s on">Analysis</div><div class="s">Solution</div><div class="s">Implementation</div><div class="s">Appendix</div><span class="pg">4</span></div>
+</section>
+<section class="page">
+<div class="kicker">ANALISIS &nbsp;|&nbsp; <span>EUROPE &amp; KANAL PENJUALAN</span></div>
+<h1>Tiga negara Europe memegang 69% profit region; kanal Online<br>menyerap order terbanyak dengan margin terendah</h1>
+<div class="sub">Lokasi ekspansi divalidasi sampai level negara, lalu dicek apakah kanal penjualannya menambah atau memotong margin.</div>
+<div class="body">
+  <div class="cols">
+    <div style="flex:1.1">
+      <div class="rh">A. PROFIT PER NEGARA DI EUROPE <span class="tag">$1.135.420</span></div>
+      <table>
+        <tr><th>Negara</th><th class="r">Profit</th><th></th><th class="r">Margin</th><th class="r">Porsi</th><th class="r">Kumulatif</th></tr>
+        <tr><td style="font-weight:600">UK</td><td class="r">$278.117</td>
+      <td style="width:100px"><div class="bar"><i style="width:100%"></i></div></td>
+      <td class="r">20,5%</td><td class="r">24,5%</td><td class="r">24%</td></tr><tr><td style="font-weight:600">Germany</td><td class="r">$272.568</td>
+      <td style="width:100px"><div class="bar"><i style="width:98%"></i></div></td>
+      <td class="r">20,3%</td><td class="r">24,0%</td><td class="r">49%</td></tr><tr><td style="font-weight:600">France</td><td class="r">$236.759</td>
+      <td style="width:100px"><div class="bar"><i style="width:85%"></i></div></td>
+      <td class="r">20,1%</td><td class="r">20,9%</td><td class="r">69%</td></tr><tr><td style="font-weight:600">Italy</td><td class="r">$185.716</td>
+      <td style="width:100px"><div class="bar"><i style="width:67%"></i></div></td>
+      <td class="r">19,8%</td><td class="r">16,4%</td><td class="r">86%</td></tr><tr><td style="font-weight:600">Spain</td><td class="r">$162.259</td>
+      <td style="width:100px"><div class="bar"><i style="width:58%"></i></div></td>
+      <td class="r">20,5%</td><td class="r">14,3%</td><td class="r">100%</td></tr>
+        <tr class="tot"><td>Total Europe</td><td class="r">$1.135.420</td><td></td><td class="r">20,3%</td><td class="r">100%</td><td class="r">—</td></tr>
+      </table>
+      <div class="card" style="margin-top:8px;padding:9px 12px;border-left:4px solid var(--red)">
+        <div class="small"><b class="r">UK + Jerman + Prancis = 69%</b> profit Europe ($787.445). Margin kelima negara hampir identik (23,2–24,0%), jadi prioritas mengikuti <b>ukuran profit</b>: UK, Jerman, lalu Prancis.</div>
+      </div>
+    </div>
+    <div style="flex:1.02">
+      <div class="rh">B. EKONOMI KANAL PENJUALAN <span class="tag">semua region</span></div>
+      <table>
+        <tr><th>Kanal</th><th class="r">Order</th><th class="r">Revenue</th><th class="r">Profit</th><th class="r">Margin</th><th class="r">Porsi</th></tr>
+        <tr><td style="font-weight:600">Wholesale</td><td class="r">2.848</td><td class="r">$5.208.658</td>
+      <td class="r">$1.349.279</td><td class="r">26,5%</td><td class="r">40,8%</td></tr><tr><td style="font-weight:600">Distributor</td><td class="r">3.629</td><td class="r">$4.451.812</td>
+      <td class="r">$1.123.394</td><td class="r">25,5%</td><td class="r">34,0%</td></tr><tr><td style="font-weight:600">Modern Trade</td><td class="r">6.219</td><td class="r">$3.371.020</td>
+      <td class="r">$660.266</td><td class="r">19,9%</td><td class="r">20,0%</td></tr><tr><td style="font-weight:600">Online</td><td class="r">5.544</td><td class="r">$1.418.430</td>
+      <td class="r">$176.026</td><td class="r">12,8%</td><td class="r">5,3%</td></tr>
+      </table>
+      <div class="card" style="margin-top:8px;padding:9px 12px;background:var(--redsoft)">
+        <div class="small"><b class="r">Online: 30% order, 5,3% profit.</b> Rata-rata revenue Online hanya $256/order vs Wholesale $1.829. B2C menopang kanal ini: 9.077 order, $390/order.</div>
+      </div>
+      <div class="rh" style="margin-top:10px">C. PROMO DI EUROPE <span class="tag">top 4</span></div>
+      <table>
+        <tr><th>Promo</th><th class="r">Profit</th><th class="r">Margin</th><th class="r">Profit/order</th></tr>
+        <tr><td>No Promo</td><td class="r">$483.701</td><td class="r">23,5%</td><td class="r">$244</td></tr><tr><td>Bundle Offer</td><td class="r">$173.215</td><td class="r">19,8%</td><td class="r">$203</td></tr><tr><td>Loyalty Cashback</td><td class="r">$103.739</td><td class="r">22,6%</td><td class="r">$241</td></tr><tr><td>Flash Discount</td><td class="r">$104.024</td><td class="r">16,5%</td><td class="r">$155</td></tr>
+        <tr class="tot"><td>Semua promo</td><td class="r">$1.135.420</td><td class="r">20,3%</td><td class="r">$205</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="take"><div class="lab">KEY TAKEAWAY</div><div class="txt">
+    Ekspansi Europe paling masuk akal di <b>UK &amp; Jerman</b> (profit terbesar, margin ~24%). Sebelum menambah volume, perbaiki dulu <b>kanal Online</b> — di sana order bertambah tapi profit tidak.
+  </div></div>
+</div>
+<div class="nav"><div class="s">Introduction</div><div class="s on">Analysis</div><div class="s">Solution</div><div class="s">Implementation</div><div class="s">Appendix</div><span class="pg">5</span></div>
+</section>
+<section class="page">
+<div class="kicker">SOLUTION &nbsp;|&nbsp; <span>TIGA TUAS KEPUTUSAN</span></div>
+<h1>Ekspansi bertahap ke Europe, ganti promo mahal dengan cashback,<br>dan perbaiki margin kanal yang paling tipis</h1>
+<div class="sub">Ketiganya bisa dijalankan tanpa menambah biaya tetap besar — hanya menggeser alokasi yang sudah ada.</div>
+<div class="body">
+  <div class="cols" style="margin-bottom:12px">
+    <div style="flex:1;border:1px solid var(--line)">
+      <div class="rh"><span>1. REGION</span><span class="tag">gelombang</span></div>
+      <div style="padding:10px 12px">
+        <div style="font-size:15px;font-weight:800;color:var(--red);line-height:1.2">Europe dulu,<br>North America menyusul</div>
+        <div class="tiny" style="margin-top:5px">Europe: $1.135.420 profit, +13,5% tren, margin 20,3%. NA: growth +19,5% (tercepat) tapi profit $780.169.</div>
+        <div style="margin-top:7px;font-size:10px;line-height:1.6">Fokus negara: <b>UK → Jerman → Prancis</b> (69% profit Europe).</div>
+        <div class="tiny" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--line)">Bukti: UK 24,5% dan Jerman 24,0% dari profit Europe.</div>
+      </div>
+    </div>
+    <div style="flex:1;border:1px solid var(--line)">
+      <div class="rh"><span>2. PROMO</span><span class="tag">bauran</span></div>
+      <div style="padding:10px 12px">
+        <div style="font-size:15px;font-weight:800;color:var(--red);line-height:1.2">Turunkan porsi Flash<br>&amp; Festival, naikkan Cashback</div>
+        <div class="tiny" style="margin-top:5px">Realokasi 30% order Flash Discount + Festival Campaign ke Loyalty Cashback. Diskon turun dari 17,7/16,5% ke 12,2%, margin naik 6,3 poin.</div>
+        <div style="margin-top:7px;font-size:10px;line-height:1.6">Bundle Offer dipertahankan untuk B2B (profit/order $175).</div>
+        <div class="tiny" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--line)">Bukti: Flash 16,2% dan Festival 15,7% vs Cashback 22,3%.</div>
+      </div>
+    </div>
+    <div style="flex:1;border:1px solid var(--line)">
+      <div class="rh"><span>3. KANAL</span><span class="tag">margin</span></div>
+      <div style="padding:10px 12px">
+        <div style="font-size:15px;font-weight:800;color:var(--red);line-height:1.2">Tutup setengah gap<br>margin Online</div>
+        <div class="tiny" style="margin-top:5px">Online 12,8% vs Modern Trade 19,9%. Naikkan harga/ongkir minimum &amp; kurangi diskon online; Oceania juga marginnya terendah (16,6%).</div>
+        <div style="margin-top:7px;font-size:10px;line-height:1.6">B2C 9.077 order × $390 → prioritas efisiensi, bukan volume.</div>
+        <div class="tiny" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--line)">Bukti: $256/order vs Wholesale $1.829.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rh">DAMPAK TERUKUR <span class="tag">estimasi tahunan, dihitung dari data</span></div>
+  <table>
+    <tr><th style="width:270px">Tuas</th><th>Cara hitung</th><th class="r" style="width:120px">Dampak/th</th></tr>
+    <tr><td style="font-weight:600">Realokasi promo</td><td>30% revenue Flash + Festival dipindah ke margin Loyalty Cashback (22,3% vs 16,0%): $833.153 revenue</td><td class="r" style="font-weight:700">+$52.508</td></tr>
+    <tr><td style="font-weight:600">Margin Online</td><td>Setengah gap ke Modern Trade (3,6 poin) × revenue Online $1.418.430</td><td class="r" style="font-weight:700">+$50.571</td></tr>
+    <tr><td style="font-weight:600">Gap margin Oceania</td><td>Selisih ke margin total (6,3 poin) × revenue Oceania $1.625.625</td><td class="r" style="font-weight:700">+$102.881</td></tr>
+    <tr class="tot"><td>Total potensi</td><td>Setara 17,7% profit 2025 ($1.161.128) — tanpa order baru</td><td class="r">$205.961</td></tr>
+  </table>
+  <p class="note" style="margin-top:8px">Estimasi = aritmetika margin, bukan proyeksi teruji. Bila volume promo yang dipindah ikut turun, dampak riil lebih kecil — karena itu dilacak sebagai KPI di halaman implementasi.</p>
+  <div class="cols" style="margin-top:14px">
+    <div style="flex:1;padding:0 12px 0 0;border-right:1px solid var(--line)">
+      <div class="tiny" style="font-weight:700;color:#5F646C;letter-spacing:.06em">TIDAK DIUSULKAN · 1</div>
+      <div class="small" style="margin-top:3px">Buka region baru di <b>Asia / South America</b> — profit keduanya turun di 2025 meski order bertambah.</div>
+    </div>
+    <div style="flex:1;padding:0 12px;border-right:1px solid var(--line)">
+      <div class="tiny" style="font-weight:700;color:#5F646C;letter-spacing:.06em">TIDAK DIUSULKAN · 2</div>
+      <div class="small" style="margin-top:3px">Menambah diskon untuk mengejar volume — semua jenis promo sudah memotong margin 7,0 poin.</div>
+    </div>
+    <div style="flex:1;padding:0 0 0 12px">
+      <div class="tiny" style="font-weight:700;color:#5F646C;letter-spacing:.06em">TIDAK DIUSULKAN · 3</div>
+      <div class="small" style="margin-top:3px">Ekspansi serentak semua region — 34% profit sudah terkonsentrasi di Europe; risiko tidak perlu ditambah.</div>
+    </div>
+  </div>
+  <div class="take"><div class="lab">SYARAT</div><div class="txt">
+    Tiga tuas ini hanya bekerja bila <b>margin dilacak per order</b> (bukan total profit) dan <b>harga kanal Online punya batas bawah</b>.
+  </div></div>
+</div>
+<div class="nav"><div class="s">Introduction</div><div class="s">Analysis</div><div class="s on">Solution</div><div class="s">Implementation</div><div class="s">Appendix</div><span class="pg">6</span></div>
+</section>
+<section class="page">
+<div class="kicker">IMPLEMENTATION &nbsp;|&nbsp; <span>ROADMAP, KPI, RISIKO</span></div>
+<h1>Dua gerbang keputusan, satu KPI per tuas</h1>
+<div class="sub">Fase awal sengaja kecil: buktikan dampak sebelum menambah komitmen dan biaya.</div>
+<div class="body">
+  <div class="rh">A. ROADMAP 12 BULAN</div>
+  <table>
+    <tr><th style="width:150px">Fase</th><th style="width:130px">Bulan</th><th>Aktivitas</th><th style="width:190px">Gerbang keputusan</th></tr>
+    <tr><td style="font-weight:700">Fase 1 — Rapikan bauran</td><td>0–3</td>
+      <td>Ganti 30% order Flash/Festival ke Loyalty Cashback; tetapkan harga minimum Online; audit 784 order rugi.</td>
+      <td><span class="badge b-wait">Gerbang 1</span> margin total ≥ 22,9%</td></tr>
+    <tr><td style="font-weight:700">Fase 2 — Validasi Europe</td><td>3–6</td>
+      <td>Uji promo &amp; harga di UK + Jerman; perbaiki lead time supply ke kedua negara; hentikan Kampanye Festival di kota bermargin rendah.</td>
+      <td><span class="badge b-wait">Gerbang 2</span> profit Europe ≥ $450.469</td></tr>
+    <tr><td style="font-weight:700">Fase 3 — Ekspansi</td><td>6–12</td>
+      <td>Buka/ perluas distribusi UK → Jerman → Prancis; siapkan North America sebagai gelombang kedua; tinjau Oceania.</td>
+      <td><span class="badge b-go">Lanjut</span> growth ≥ +13,5%</td></tr>
+  </table>
+
+  <div class="cols" style="margin-top:12px">
+    <div style="flex:1.25">
+      <div class="rh">B. KPI YANG DIPANTAU</div>
+      <table>
+        <tr><th>KPI</th><th class="r">Baseline</th><th class="r">Target</th><th>Diperiksa</th></tr>
+        <tr><td>Margin total</td><td class="r">22,9%</td><td class="r">23,9%</td><td>Bulanan</td></tr>
+        <tr><td>Profit/order promo</td><td class="r">$163</td><td class="r">$201</td><td>Bulanan</td></tr>
+        <tr><td>Margin Online</td><td class="r">12,8%</td><td class="r">16,3%</td><td>Bulanan</td></tr>
+        <tr><td>Profit Europe</td><td class="r">$396.889</td><td class="r">$450.469</td><td>Kuartalan</td></tr>
+        <tr><td>Order rugi</td><td class="r">784 (-$19.697)</td><td class="r">&lt; 2% order</td><td>Kuartalan</td></tr>
+      </table>
+    </div>
+    <div style="flex:.95">
+      <div class="rh">C. RISIKO &amp; MITIGASI</div>
+      <div class="card" style="padding:10px 12px">
+        <ul class="tiny" style="color:#33373E">
+          <li><b>Volume promo turun.</b> Pindah ke cashback bisa menurunkan order — pantau profit, bukan revenue; siapkan batas bawah order.</li>
+          <li><b>Asosiasi ≠ sebab-akibat.</b> Karena tak ada kelompok pembanding, uji A/B per negara sebelum rollout penuh.</li>
+          <li><b>Data sintetis.</b> Angka baseline harus dihitung ulang pada data nyata sebelum komitmen anggaran.</li>
+          <li><b>Konsentrasi region.</b> 34% profit di Europe = risiko; North America jadi lindung nilai.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="take"><div class="lab">KEPUTUSAN</div><div class="txt">
+    Mulai dari yang tidak butuh modal: <b>bauran promo + margin Online</b>. Komitmen ekspansi baru dikunci setelah Gerbang 1 &amp; 2 lolos.
+  </div></div>
+</div>
+<div class="nav"><div class="s">Introduction</div><div class="s">Analysis</div><div class="s">Solution</div><div class="s on">Implementation</div><div class="s">Appendix</div><span class="pg">7</span></div>
+</section>
+<section class="page">
+<div class="kicker">APPENDIX &nbsp;|&nbsp; <span>METODE &amp; KETERBATASAN</span></div>
+<h1>Semua angka bisa direproduksi dari file mentah</h1>
+<div class="sub">Alur kerja 9 tahap data analyst; tidak ada angka yang diisi manual.</div>
+<div class="body">
+  <div class="cols">
+    <div style="flex:1">
+      <div class="rh">A. SUMBER &amp; ALUR</div>
+      <table>
+        <tr><th>Sumber</th><td>fmcg_sales_marketing_profitability_2023_2025.csv — 18.240 baris × 27 kolom, 2023-01-01 s/d 2025-12-31, data sintetis</td></tr>
+        <tr><th>Status per baris</th><td>Untung 17.456 · Rugi 784 (kolom Status, rumus IF(Profit_USD&lt;0))</td></tr>
+        <tr><th>Pembersihan</th><td>0 duplikat Order_ID, 0 sel kosong, Units_Sold &gt; 0. Tidak ada baris dibuang.</td></tr>
+        <tr><th>Analisis</th><td>Pivot Excel: region, tren per tahun, promo, negara Europe, promo Europe</td></tr>
+        <tr><th>Output</th><td>Porto_FMCG_Analisis.xlsx (Data, Analisis, Dashboard) + laporan ini</td></tr>
+      </table>
+      <div class="rh" style="margin-top:10px">B. DEFINISI METRIK</div>
+      <table>
+        <tr><th>Metrik</th><th>Definisi</th></tr>
+        <tr><td>Margin</td><td>Rata-rata Profit_Margin_Pct per order (metode sama dengan pivot workbook). Agregat: profit ÷ revenue = 22,9%</td></tr>
+        <tr><td>Profit/order</td><td>Total Profit_USD ÷ jumlah order — menetralkan efek volume</td></tr>
+        <tr><td>Tren</td><td>Perubahan profit 2023 → 2025, bukan rata-rata tahunan</td></tr>
+        <tr><td>Layak ekspansi</td><td>Profit besar + margin sehat + tren naik (ketiganya)</td></tr>
+      </table>
+    </div>
+    <div style="flex:.9">
+      <div class="rh">C. KETERBATASAN</div>
+      <div class="card" style="padding:10px 12px">
+        <ul class="small" style="color:#33373E">
+          <li><b>Tidak ada biaya ekspansi.</b> Kelayakan diukur dari profitabilitas, margin, dan tren — bukan ROI pembukaan pasar/gudang.</li>
+          <li><b>Tidak ada kelompok pembanding.</b> Hubungan promo–profit bersifat asosiasi, bukan sebab-akibat.</li>
+          <li><b>Volume memengaruhi total.</b> No Promo 6.741 order vs Introductory Offer 751 order; karena itu profit/order dipakai berdampingan.</li>
+          <li><b>Data sintetis.</b> Pola yang ditemukan adalah pola dataset, bukan kondisi pasar nyata.</li>
+        </ul>
+      </div>
+      <div class="rh" style="margin-top:10px">D. CARA PAKAI ULANG</div>
+      <div class="card" style="padding:10px 12px">
+        <div class="tiny" style="color:#33373E;line-height:1.6">1. Buka <b>Porto_FMCG_Analisis.xlsx</b> → sheet <b>Analisis</b>.<br>
+        2. Klik sel pivot → <b>PivotTable Analyze → Refresh</b>.<br>
+        3. Ganti CSV untuk periode lain; seluruh angka di laporan ini dihitung ulang dengan skrip yang sama.</div>
+      </div>
+      <div class="rh" style="margin-top:10px">E. FILE LAPORAN</div>
+      <table>
+        <tr><th>File</th><th>Isi</th></tr>
+        <tr><td>Laporan_FMCG_2023-2025.pdf</td><td>8 halaman, 16:9, siap cetak/presentasi</td></tr>
+        <tr><td>laporan_fmcg.html</td><td>Sumber tata letak + angka (1 file)</td></tr>
+        <tr><td>build_laporan.py</td><td>Hitung metrik dari CSV, tulis HTML</td></tr>
+        <tr><td>render_laporan.py</td><td>Cetak PDF via Chromium (Playwright)</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="take"><div class="lab">RINGKAS</div><div class="txt">
+    Europe layak diekspansi lebih dulu, Loyalty Cashback adalah promo paling efisien, dan kanal Online perlu diperbaiki sebelum volume ditambah.
+  </div></div>
+</div>
+<div class="nav"><div class="s">Introduction</div><div class="s">Analysis</div><div class="s">Solution</div><div class="s">Implementation</div><div class="s on">Appendix</div><span class="pg">8</span></div>
+</section>
+</body></html>

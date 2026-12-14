@@ -27,10 +27,31 @@ Kolom kunci: `Region`, `Country`, `Promotion_Type`, `Product_Category`, `Year`, 
 | 3 | Cleaning | ✅ |
 | 4 | Transformasi | ✅ |
 | 5 | Analisis (Pivot Table) | ✅ 5 pivot |
-| 6 | Visualisasi (Dashboard) | 🔄 berjalan |
-| 7 | Insight | ⬜ |
-| 8 | Rekomendasi | ⬜ |
-| 9 | README final | ⬜ |
+| 6 | Visualisasi (Dashboard) | ✅ |
+| 7 | Insight | ✅ |
+| 8 | Rekomendasi | ✅ |
+| 9 | README final | ✅ |
+
+## Laporan PDF
+
+`Laporan_FMCG_2023-2025.pdf` — 8 halaman 16:9 bergaya deck konsultasi (narasi Situasi → Masalah → Pertanyaan → Solusi → Dampak, lalu Analysis, Solution, Implementation, Appendix).
+
+| Halaman | Isi |
+| :--- | :--- |
+| 1 | Ringkasan naratif + tesis |
+| 2 | Ringkasan eksekutif (KPI, tren 3 tahun, 3 temuan) |
+| 3 | Papan skor ekspansi per region |
+| 4 | Efektivitas jenis promo (profit, margin, profit/order) |
+| 5 | Europe per negara + ekonomi kanal |
+| 6 | Tiga tuas solusi + dampak terukur |
+| 7 | Roadmap 12 bulan, KPI, risiko |
+| 8 | Metode, keterbatasan, file |
+
+Angka di laporan dihitung ulang dari CSV oleh `build_laporan.py` (tulis `laporan_fmcg.html`), lalu dicetak `render_laporan.py` (Chromium/Playwright).
+
+```bash
+python build_laporan.py && python render_laporan.py
+```
 
 ## Hasil sementara (terverifikasi)
 
@@ -43,7 +64,7 @@ Kolom kunci: `Region`, `Country`, `Promotion_Type`, `Product_Category`, `Year`, 
 | Europe | **1.135.420** | +13,5% ↑ |
 | North America | 780.169 | +19,5% ↑ |
 | Asia | 670.320 | +5,1% (turun 2025) |
-| South America | 404.227 | +8,3% (turun 2025) |
+| South America | 404.227 | +8,2% (turun 2025) |
 | Oceania | 318.829 | +11,7% ↑ |
 
 **Profit & margin per jenis promo**
@@ -65,6 +86,9 @@ Kolom kunci: `Region`, `Country`, `Promotion_Type`, `Product_Category`, `Year`, 
 | File | Isi |
 | :--- | :--- |
 | `Porto_FMCG_Analisis.xlsx` | Workbook: sheet **Data** (18.240 baris), **Analisis** (ringkasan + 5 pivot), **Dashboard** |
+| `build_dashboard.py` | Membangun ulang sheet **Dashboard** (chart + tabel) dari data di workbook; backup otomatis sebelum menulis |
+| `Laporan_FMCG_2023-2025.pdf` | Laporan deck 8 halaman (16:9) |
+| `laporan_fmcg.html` + `build_laporan.py` + `render_laporan.py` | Sumber laporan: hitung dari CSV → HTML → PDF |
 | `catatan_proyek.md` | Catatan kerja: tujuan, pemahaman data, cleaning log, hasil pivot |
 | `workflow_data_analyst.md` | Diagram & penjelasan alur kerja 9 tahap |
 | `fmcg_sales_marketing_profitability_2023_2025.csv` | Dataset mentah |

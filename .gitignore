@@ -1,6 +1,12 @@
 # file sementara Excel
 ~$*
 
+# backup otomatis build_dashboard.py
+*_backup_*.xlsx
+
 # script bantu verifikasi lokal
 _*.py
+_*.xlsx
+_*.pdf
+_*.png
 __pycache__/
