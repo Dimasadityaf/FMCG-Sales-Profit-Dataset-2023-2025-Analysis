@@ -1,4 +1,4 @@
-# Porto FMCG — Sales & Profit Analysis 2023–2025
+# FMCG — Sales & Profit Analysis 2023–2025
 
 Analisis profitabilitas bisnis FMCG memakai **Excel native** (Pivot Table + Chart), dikerjakan mengikuti alur kerja 9 tahap data analyst.
 
